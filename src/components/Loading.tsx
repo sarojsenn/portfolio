@@ -10,14 +10,16 @@ const Loading = ({ percent }: { percent: number }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [clicked, setClicked] = useState(false);
 
-  if (percent >= 100) {
-    setTimeout(() => {
-      setLoaded(true);
-      setTimeout(() => {
-        setIsLoaded(true);
-      }, 1000);
-    }, 600);
-  }
+  useEffect(() => {
+    if (percent < 100) return;
+
+    const finishLoadingTimer = window.setTimeout(() => setLoaded(true), 600);
+    const revealSiteTimer = window.setTimeout(() => setIsLoaded(true), 1600);
+    return () => {
+      window.clearTimeout(finishLoadingTimer);
+      window.clearTimeout(revealSiteTimer);
+    };
+  }, [percent]);
 
   useEffect(() => {
     import("./utils/initialFX").then((module) => {
@@ -46,7 +48,7 @@ const Loading = ({ percent }: { percent: number }) => {
     <>
       <div className="loading-header">
         <a href="/#" className="loader-title" data-cursor="disable">
-          Logo
+          Saroj Sen
         </a>
         <div className={`loaderGame ${clicked && "loader-out"}`}>
           <div className="loaderGame-container">
@@ -62,8 +64,10 @@ const Loading = ({ percent }: { percent: number }) => {
       <div className="loading-screen">
         <div className="loading-marquee">
           <Marquee>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
-            <span> A Creative Developer</span> <span>A Creative Designer</span>
+            <span> AI/ML Enthusiast</span>{" "}
+            <span>Machine Learning Developer</span>
+            <span> AI/ML Enthusiast</span>{" "}
+            <span>Machine Learning Developer</span>
           </Marquee>
         </div>
         <div

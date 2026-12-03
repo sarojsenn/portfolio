@@ -6,9 +6,8 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic quis
-          dolores numquam iusto Ratione earum ducimus autem id iure pariatur
-          dolorum quae maiores.
+          I’m Saroj Sen, an enthusiastic and dedicated Computer Science undergraduate currently in the 6th semester, with a strong interest in Artificial Intelligence and Machine Learning. Skilled in Python, C++, SQL, and machine learning libraries, with hands-on experience in building data-driven projects and developing practical solutions. Eager to apply technical knowledge, strengthen problem-solving abilities, and contribute to impactful real-world projects through continuous learning and innovation.
+
         </p>
       </div>
     </div>

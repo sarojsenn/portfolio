@@ -10,7 +10,7 @@ export let smoother: ScrollSmoother;
 
 const Navbar = () => {
   useEffect(() => {
-    smoother = ScrollSmoother.create({
+    const activeSmoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
       smooth: 1.7,
@@ -19,38 +19,50 @@ const Navbar = () => {
       autoResize: true,
       ignoreMobileResize: true,
     });
+    smoother = activeSmoother;
 
-    smoother.scrollTop(0);
-    smoother.paused(true);
+    activeSmoother.scrollTop(0);
+    activeSmoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>(".header ul a")
+    );
+    const linkHandlers = links.map((element) => {
+      const handleClick = (e: MouseEvent) => {
         if (window.innerWidth > 1024) {
           e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
+          const section = element.getAttribute("data-href");
+          if (section) activeSmoother.scrollTo(section, true, "top top");
         }
-      });
+      };
+      element.addEventListener("click", handleClick);
+      return handleClick;
     });
-    window.addEventListener("resize", () => {
+    const handleResize = () => {
       ScrollSmoother.refresh(true);
-    });
+    };
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      links.forEach((element, index) =>
+        element.removeEventListener("click", linkHandlers[index])
+      );
+      window.removeEventListener("resize", handleResize);
+      activeSmoother.kill();
+    };
   }, []);
   return (
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+          Saroj Sen
         </a>
         <a
-          href="mailto:example@mail.com"
+          href="mailto:sarojsen4952@gmail.com"
           className="navbar-connect"
           data-cursor="disable"
         >
-          example@mail.com
+          sarojsen4952@gmail.com
         </a>
         <ul>
           <li>

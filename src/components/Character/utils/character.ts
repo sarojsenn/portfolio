@@ -3,6 +3,13 @@ import { DRACOLoader, GLTF, GLTFLoader } from "three-stdlib";
 import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
 import { decryptFile } from "./decrypt";
 
+const characterMeshColors: Record<string, string> = {
+  "BODY.SHIRT": "#285580",
+  Pant: "#171d26",
+  Shoe: "#315f91",
+  Sole: "#dce6f0",
+};
+
 const setCharacter = (
   renderer: THREE.WebGLRenderer,
   scene: THREE.Scene,
@@ -28,12 +35,30 @@ const setCharacter = (
           async (gltf) => {
             character = gltf.scene;
             await renderer.compileAsync(character, camera, scene);
-            character.traverse((child: any) => {
-              if (child.isMesh) {
-                const mesh = child as THREE.Mesh;
+            character.traverse((child) => {
+              if (child instanceof THREE.Mesh) {
+                const mesh = child;
                 child.castShadow = true;
                 child.receiveShadow = true;
                 mesh.frustumCulled = true;
+
+                const color = characterMeshColors[mesh.name];
+                if (color) {
+                  const colorMaterial = (material: THREE.Material) => {
+                    const coloredMaterial = material.clone();
+                    if (
+                      coloredMaterial instanceof THREE.MeshStandardMaterial
+                    ) {
+                      coloredMaterial.color.set(color);
+                      coloredMaterial.roughness = 0.88;
+                      coloredMaterial.metalness = 0;
+                    }
+                    return coloredMaterial;
+                  };
+                  mesh.material = Array.isArray(mesh.material)
+                    ? mesh.material.map(colorMaterial)
+                    : colorMaterial(mesh.material);
+                }
               }
             });
             resolve(gltf);
